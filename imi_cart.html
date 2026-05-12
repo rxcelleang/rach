@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <!-- Meta tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RelTek SG - Cart</title>
+
+  <!-- Import custom fonts from Google Fonts -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Russo+One&display=swap');
+
+  /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Body and HTML Styling */
+    body {
+      font-family: 'Orbitron', 'Russo One', sans-serif;
+      background: linear-gradient(160deg, #000000 0%, #1c0038 50%, #43005e 100%);
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Standard header section styling */
+    header {
+      background: #000;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px #000;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    /* Logo styling */
+    .logo img {
+      width: 125px;
+      height: auto;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      padding-bottom: 5px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    /* Hover underline effect for nav links */
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(90deg, #00f7ff, #a200ff, #ff00c8);
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ff00c8;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Cart button styling */
+
+    .cart-button a {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #ff00c8;
+      border: 1px solid #333;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 16px;
+      text-decoration: none;
+    }
+
+    .cart-button a:hover {
+      background: #8b6a8f;
+      color: #fff;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px 80px;
+      flex: 1;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 36px;
+      background: linear-gradient(90deg, #00f7ff, #a200ff, #ff00c8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 40px;
+    }
+
+    .cart-items {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid #ff00c8aa;
+      min-height: 150px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #555;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-info strong {
+      color: #ff00c8;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .remove-btn {
+      background: #ff0000;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background: #cc0000;
+    }
+
+    .total {
+      margin-top: 20px;
+      font-size: 20px;
+      text-align: right;
+      font-weight: bold;
+      color: #00f7ff;
+    }
+
+    .empty-cart {
+      text-align: center;
+      font-size: 18px;
+      color: #aaa;
+      margin-top: 40px;
+    }
+
+    .checkout-btn {
+      display: block;
+      margin: 30px auto 0;
+      background: #ff00c8;
+      border: none;
+      color: white;
+      padding: 14px 28px;
+      font-size: 18px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .checkout-btn:hover {
+      background: #a200ff;
+    }
+
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 20px;
+      color: #888;
+      font-size: 14px;
+      border-top: 1px solid #222;
+    }
+  </style>
+</head>
+<body>
+<!-- Header with logo, navigation, and cart -->
+<header>
+  <div class="logo">
+    <a href="IA_index.html">
+      <img src="reltek-logo.png" alt="reltek-logo" />
+    </a>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="IA_index.html">Home</a></li>
+      <li><a href="imi_shop.html">Shop</a></li>
+      <li><a href="imi_about.html">About</a></li>
+      <li><a href="imi_contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="cart-button">
+    <a href="imi_cart.html">🛒 Cart</a>
+  </div>
+</header>
+
+<main>
+  <h1>Your Shopping Cart</h1>
+  <div class="cart-items" id="cart-items">
+    <p class="empty-cart" id="empty-cart-msg">Your cart is empty.</p>
+  </div>
+  <div class="total" id="total-price">Total: $0</div>
+  <button class="checkout-btn" id="checkout-btn">Checkout</button>
+</main>
+
+<!-- Checkout Form Modal -->
+<div id="checkout-modal" style="
+  display:none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+">
+  <form id="checkout-form" style="
+    background: #1c0038;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 400px;
+    width: 90%;
+    color: #fff;
+    font-family: 'Orbitron', 'Russo One', sans-serif;
+  ">
+    <h2 style="margin-bottom: 20px; text-align:center; color:#ff00c8;">Checkout</h2>
+    <label>
+       Name:<br />
+      <input type="text" id="name" required style="width: 100%; padding: 8px; margin: 8px 0; border-radius: 6px; border:none;" />
+    </label><br />
+    <label>
+      Email:<br />
+      <input type="email" id="email" required style="width: 100%; padding: 8px; margin: 8px 0; border-radius: 6px; border:none;" />
+    </label><br />
+    <label>
+      Shipping Address:<br />
+      <textarea id="address" required rows="3" style="width: 100%; padding: 8px; margin: 8px 0; border-radius: 6px; border:none;"></textarea>
+    </label><br />
+
+    <!-- Payment Method -->
+    <fieldset style="margin-top: 15px; border: none; padding: 0;">
+      <legend style="font-weight: bold; margin-bottom: 8px;">Payment Method:</legend>
+      <label>
+        <input type="radio" name="payment-method" value="Pay Now (UEN)" required />
+        Pay Now (UEN:201912345K) - ❗Kindly include your NAME and ADDRESS in the payment reference for verification.
+      </label>
+    </fieldset>
+
+    <div style="text-align:center; margin-top: 20px;">
+      <button type="submit" style="
+        background: #ff00c8;
+        border: none;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+      ">Place Order</button>
+      <button type="button" id="cancel-checkout" style="
+        background: #333;
+        border: none;
+        color: white;
+        padding: 12px 24px;
+        border-radius: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-left: 10px;
+      ">Cancel</button>
+    </div>
+  </form>
+</div>
+
+<footer>
+  &copy; 2025 RelTek SG. All rights reserved.
+</footer>
+
+<script>
+  // Function to load and display cart contents from localStorage  // Function to load and display cart contents from localStorage
+    function loadCart() {
+    const cartContainer = document.getElementById('cart-items'); // Container where cart items will be displayed
+    const totalDisplay = document.getElementById('total-price'); // Element showing the total price
+    const emptyMsg = document.getElementById('empty-cart-msg'); //// Element displaying a "cart is empty" message
+    let total = 0; // Initialize total price to 0
+
+    // Retrieve cart from localStorage or default to an empty array
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    // If cart is empty, show empty message and hide checkout button
+    if (cart.length === 0) { 
+      emptyMsg.style.display = 'block'; // Show "cart is empty" message
+      totalDisplay.textContent = 'Total: $0'; // Display total price as $0
+      document.getElementById('checkout-btn').style.display = 'none';
+      cartContainer.innerHTML = ''; // Clear any previously rendered items
+      return;
+    }
+
+    // If cart has items, hide empty message and show checkout button
+    emptyMsg.style.display = 'none';
+    document.getElementById('checkout-btn').style.display = 'block';
+    cartContainer.innerHTML = ''; // Clear container before re-rendering
+
+    // Loop through each item in the cart to create and display item blocks
+    cart.forEach((item, index) => {
+      const itemDiv = document.createElement('div'); // Main container for one cart item
+      itemDiv.className = 'cart-item';
+
+      const infoDiv = document.createElement('div');  // Div for item information
+      infoDiv.className = 'item-info';
+      // Populate item details: brand, model, color, storage, and price
+      infoDiv.innerHTML = `
+        <strong>${item.brand} ${item.model}</strong><br>
+        Color: ${item.color} | Storage: ${item.storage} | Price: $${parseFloat(item.price).toFixed(2)}
+      `;
+
+      const actionsDiv = document.createElement('div');  // Div for item actions (e.g. remove button)
+      actionsDiv.className = 'item-actions';
+      const removeBtn = document.createElement('button');
+      removeBtn.className = 'remove-btn';
+      removeBtn.textContent = 'Remove';
+      // Remove item from cart when button is clicked
+      removeBtn.onclick = () => {
+        cart.splice(index, 1); // Remove the item from the array
+        localStorage.setItem('cart', JSON.stringify(cart)); // Update cart in localStorage
+        loadCart();  // Reload the cart to reflect changes
+      };
+
+      // Assemble item elements and add to cart container
+      actionsDiv.appendChild(removeBtn);
+      itemDiv.appendChild(infoDiv);
+      itemDiv.appendChild(actionsDiv);
+
+      cartContainer.appendChild(itemDiv);
+
+      // Add item price to total
+      total += parseFloat(item.price);
+    });
+
+    // Display the final total price after looping through all items
+    totalDisplay.textContent = 'Total: $' + total.toFixed(2);
+  }
+
+  // Run loadCart function when page finishes loading
+  window.onload = loadCart;
+
+  // Get checkout-related DOM elements
+  const checkoutBtn = document.getElementById('checkout-btn');
+  const checkoutModal = document.getElementById('checkout-modal');
+  const checkoutForm = document.getElementById('checkout-form');
+  const cancelCheckoutBtn = document.getElementById('cancel-checkout');
+
+  // Show checkout modal when checkout button is clicked
+  checkoutBtn.onclick = () => {
+    checkoutModal.style.display = 'flex';
+  };
+
+  // Cancel the checkout process and close the modal
+  cancelCheckoutBtn.onclick = () => {
+    checkoutModal.style.display = 'none';
+    checkoutForm.reset();
+  };
+
+  // Handle form submission event
+  checkoutForm.onsubmit = (e) => {
+    e.preventDefault();
+
+    // Get values from form fields
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const address = document.getElementById('address').value.trim();
+
+    // Check if a payment method is selected
+    const paymentMethod = document.querySelector('input[name="payment-method"]:checked');
+    if (!paymentMethod) {
+      alert('Please select a payment method.');
+      return;
+    }
+
+    // Check that all required fields are filled
+    if (!name || !email || !address) {
+      alert('Please fill in all required fields!');
+      return;
+    }
+
+    // Show confirmation alert with order details
+    alert(`Thank you, ${name}! Your order has been placed. You will receive an order confirmation email shortly.\n
+Shipping Address:\n${address}\n
+Payment Method: ${paymentMethod.value}`);
+
+    // Clear cart from localStorage and refresh cart display
+    localStorage.removeItem('cart');
+    loadCart();
+
+    // Hide modal and reset form
+    checkoutModal.style.display = 'none';
+    checkoutForm.reset();
+  };
+</script>
+
+</body>
+</html>

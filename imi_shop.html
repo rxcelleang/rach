@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <!-- Meta tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RelTek SG - Shop</title>
+
+  <!-- Import custom fonts from Google Fonts -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Russo+One&display=swap');
+
+  /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Body and HTML Styling */
+    body {
+      font-family: 'Orbitron', 'Russo One', sans-serif;
+      background: linear-gradient(160deg, #000000 0%, #1c0038 50%, #43005e 100%);
+      color: #f0f0f0;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Standard header section styling */
+    header {
+      background: #000;
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px #000;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    /* Logo styling */
+    .logo img {
+      width: 125px;
+      height: auto;
+    }
+
+    /* Navigation menu styling */
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      padding-bottom: 5px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    /* Hover underline effect for nav links */
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(90deg, #00f7ff, #a200ff, #ff00c8);
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ff00c8;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Cart button styling */
+    .cart-button a {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #ff00c8;
+      border: 1px solid #333;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .cart-button a:hover {
+      background: #8b6a8f;
+      color: #fff;
+    }
+
+    /* Container for cart button and currency note */
+    .cart-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    /* Note indicating pricing currency */
+    .currency-note {
+      font-size: 14px;
+      color: #aaa;
+      font-style: italic;
+    }
+
+    /* Main container spacing */
+    main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px 80px;
+      flex: 1;
+    }
+
+    /* Page section title styling */
+    h2 {
+      font-family: 'Russo One', sans-serif;
+      font-size: 40px;
+      text-align: center;
+      background: linear-gradient(90deg, #00f7ff, #a200ff, #ff00c8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    /* Section block for each brand category */
+    .brand-section {
+      margin-bottom: 60px;
+    }
+
+    /* Brand title styling */
+    .brand-title {
+      font-family: 'Russo One', sans-serif;
+      text-align: center;
+      font-size: 22px;
+      margin: 30px 0 15px;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: bold;
+      position: relative;
+      padding-bottom: 10px;
+    }
+
+    .brand-title::after {
+    /* Decorative gradient underline */
+      content: '';
+      position: absolute;
+      width: 100px;
+      height: 3px;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #00f7ff, #a200ff, #ff00c8);
+    }
+
+    /* Brand section intro text */
+    .intro-text {
+      max-width: 800px;
+      margin: 0 auto 30px;
+      font-weight: 500;
+      font-size: 15px;
+      text-align: center;
+      color: #ddd;
+    }
+
+    /* Responsive product grid layout for cards */
+    .phone-grid, .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    /* Individual product card design */
+    .phone-card, .product-card {
+      background: rgba(255 255 255 / 0.08);
+      padding: 16px;
+      border-radius: 10px;
+      border: 1px solid #ff00c8aa;
+      color: #eee;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: border-color 0.3s ease;
+      font-weight: 400;
+    }
+
+    .phone-card:hover, .product-card:hover {
+      border-color: #ff00c8;
+    }
+
+    /* Product image styling */
+    .phone-card img, .product-card img {
+      width: 100%;
+      max-width: 150px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      box-shadow: none;
+    }
+
+    /* Product name styling */
+    .phone-card h3, .product-card h3 {
+      font-family: 'Russo One', sans-serif;
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: #ff00c8;
+      text-align: center;
+    }
+
+    /* Product specifications styling */
+    .specs {
+      font-size: 13px;
+      color: #ccc;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    /* Dropdown and label options for color & storage */
+    .options {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .options label {
+      font-weight: 600;
+      font-size: 10px;
+      color: #ff00c8;
+      align-self: center;
+    }
+
+    .options select {
+      background: #1a1a1a;
+      color: #eee;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 13px;
+      cursor: pointer;
+      min-width: 75px;
+    }
+
+    /* Dynamic price display (updated via JavaScript) */
+    .price {
+      font-weight: 700;
+      font-size: 16px;
+      color: #00f7ff;
+      margin-bottom: 14px;
+      text-align: center;
+      min-height: 24px; /* Prevents layout shift */
+    }
+
+    /* Add-to-cart button styling */
+    .add-to-cart-btn {
+      background: #e084ce;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      width: 100%;
+      max-width: 180px;
+    }
+
+    .add-to-cart-btn:hover {
+      background: #d300ac;
+    }
+
+    /* Footer styling */
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 10px;
+      color: #888;
+      font-size: 14px;
+      border-top: 1px solid #222;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header with logo, navigation, and cart -->
+<header>
+  <div class="logo">
+    <a href="IA_index.html">
+      <img src="reltek-logo.png" alt="reltek-logo" />
+    </a>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="IA_index.html">Home</a></li>
+      <li><a href="imi_shop.html">Shop</a></li>
+      <li><a href="imi_about.html">About</a></li>
+      <li><a href="imi_contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="cart-button">
+    <a href="imi_cart.html">🛒 Cart</a>
+  </div>
+</header>
+
+<main>
+
+  <!-- Mobile Phones Section -->
+  <section class="brand-section" id="mobile">
+    <h2>Mobile Phones</h2>
+    <p class="intro-text">Shop top smartphone brands trusted worldwide 🌎</p>
+    
+    <!-- Apple Section -->
+    <section class="brand-section" id="apple">
+      <h3 class="brand-title">Apple</h3>
+      <p class="intro-text">Powerful and sleek — that’s the latest iPhone.</p>
+      <div class="phone-grid">
+        <div class="phone-card" data-brand="Apple" data-model="iPhone 16 Pro">
+          <img src="iphone16.png" alt="iPhone 16 Pro" />
+          <h4>iPhone 16 Pro</h4>
+          <p class="specs">A17 Pro | 6.7" OLED | Triple 48MP | 3300mAh</p>
+          <div class="options">
+            <label for="color-iphone16pro">Color:</label>
+            <select id="color-iphone16pro">
+              <option>Dessert</option>
+              <option>Natural</option>
+              <option>Gold</option>
+              <option>Black</option>
+            </select>
+              <!-- Options for iphone 16 pro, and cart -->
+            <label for="storage-iphone16pro">Storage:</label>
+            <select id="storage-iphone16pro" class="storage-select">
+              <option value="1599">128GB</option>
+              <option value="1749">256GB</option>
+              <option value="2049">512GB</option>
+              <option value="2349">1TB</option>
+            </select>
+          </div>
+          <div class="price">$1599</div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <div class="phone-card" data-brand="Apple" data-model="iPhone 16">
+          <img src="iphone15.png" alt="iPhone 16" />
+          <h4>iPhone 16</h4>
+          <p class="specs">A17 Bionic | 6.1" OLED | Dual 48MP | 3200mAh</p>
+          <div class="options">
+            <label for="color-iphone16">Color:</label>
+            <select id="color-iphone16">
+              <option>Ultramarine</option>
+              <option>Pink</option>
+              <option>Teal</option>
+              <option>Black</option>
+              <option>White</option>
+            </select>
+            <!-- Options for iphone 16, and cart -->
+            <label for="storage-iphone16">Storage:</label>
+            <select id="storage-iphone16" class="storage-select">
+              <option value="1299">128GB</option>
+              <option value="1449">256GB</option>
+              <option value="1799">512GB</option>
+            </select>
+          </div>
+          <div class="price">$1299</div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Samsung Section -->
+    <section class="brand-section" id="samsung">
+      <h3 class="brand-title">Samsung</h3>
+      <p class="intro-text">Explore Samsung Galaxy’s lineup of powerful models.</p>
+      <div class="phone-grid">
+        <div class="phone-card" data-brand="Samsung" data-model="Galaxy S23 Ultra">
+          <img src="s25ul.png" alt="Galaxy S25 Ultra" />
+          <h4>Galaxy S25 Ultra</h4>
+          <p class="specs">Snapdragon 8 Gen 4 | 6.8" AMOLED 120Hz | Quad 200MP | 5000mAh</p>
+          <div class="options">
+            <label for="color-s25ultra">Color:</label>
+            <select id="color-s25ultra">
+            <!-- Options for Samsung S25 Ultra, and cart -->
+              <option>Black</option>
+              <option>SilverBlue</option>
+              <option>Whitesilver</option>
+              <option>Gray</option>
+            </select>
+            <label for="storage-s23ultra">Storage:</label>
+            <select id="storage-s23ultra" class="storage-select">
+              <option value="1628">256GB</option>
+              <option value="1808">512GB</option>
+              <option value="2168">1TB</option>
+            </select>
+          </div>
+          <div class="price">$1628</div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <div class="phone-card" data-brand="Samsung" data-model="Galaxy S25">
+          <img src="S25.png" alt="Galaxy S25" />
+          <h4>Galaxy S25</h4>
+          <p class="specs">Snapdragon 8 Gen 4 | 6.6" AMOLED 120Hz | Triple 50MP | 4700mAh</p>
+          <div class="options">
+            <label for="color-s25">Color:</label>
+            <select id="color-s25">
+              <option>Coral Red</option>
+              <option>Navy</option>
+              <option>Blue Black</option>
+              <option>Pink Gold</option>
+              <option>Mint</option>
+              <option>Icy Blue</option>
+            </select>
+            <!-- Options for Samsung S25, and cart -->
+            <label for="storage-s25">Storage:</label>
+            <select id="storage-s25" class="storage-select">
+              <option value="1288">256+12GB</option>
+              <option value="1468">512+12GB</option>
+            </select>
+          </div>
+          <div class="price">$1288</div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other Brands Section -->
+    <section class="brand-section" id="other">
+      <h3 class="brand-title">Other Brands</h3>
+      <p class="intro-text">Explore other popular mobile phones from Google, Xiaomi, Oppo, and Honor.</p>
+      <div class="phone-grid">
+        <div class="phone-card" data-brand="Google" data-model="Pixel 7 Pro">
+          <img src="pixel9.png" alt="Pixel 9 Pro" />
+          <h4>Pixel 9 Pro</h4>
+          <p class="specs">Tensor G4 | 6.3" LTPO OLED 120Hz | Triple 50MP+48MP+48MP | 4700mAh</p>
+          <div class="options">
+            <label for="color-pixel19pro">Color:</label>
+            <select id="color-pixel9pro">
+              <option>Porcelain</option>
+              <option>Rose Quartz</option>
+              <option>Hazel</option>
+              <option>Obsidian</option>
+            </select>
+            <!-- Options for Google pixel 9 pro, and cart -->
+            <label for="storage-pixel9pro">Storage:</label>
+            <select id="storage-pixel9pro" class="storage-select">
+              <option value="1459">128GB</option>
+              <option value="1599">256GB</option>
+            </select>
+          </div>
+          <div class="price">$1499</div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <div class="phone-card" data-brand="Xiaomi" data-model="Xiaomi 15 Ultra">
+          <img src="xm15ul.png" alt="Xiaomi 15 Ultra" />
+          <h4>Xiaomi 13 Pro</h4>
+          <p class="specs">Snapdragon 8 Elite | 6.73" LTPO AMOLED 120Hz | Quad 200MP Leica | 5410mAh</p>
+          <div class="options">
+            <label for="color-xiaomi15ultra">Color:</label>
+            <select id="color-xiaomi15ultra">
+              <!-- Options for XiaoMi 15 Ultra, and cart -->
+              <option>Black</option>
+              <option>Silver Chrome</option>
+              <option>White</option>
+            </select>
+            <label for="storage-xiaomi15ultra">Storage:</label>
+            <select id="storage-xiaomi15ultra" class="storage-select">
+              <option value="1699">512+16GB</option>
+              <option value="1899">1TB+16GB</option>
+            </select>
+          </div>
+          <div class="price">$1699</div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <div class="phone-card" data-brand="Oppo" data-model="Find X6 Pro">
+          <img src="x8p.png" alt="Oppo Find X8 Pro" />
+          <h4>Find X8 Pro</h4>
+          <p class="specs">Dimensity 9400 | 6.78" LTPO AMOLED 120Hz | Quad 50MP Hasselblad | 5910mAh</p>
+          <div class="options">
+            <label for="color-oppo-findx8pro">Color:</label>
+            <select id="color-oppo-findx8pro">
+              <!-- Options for Oppo findX8pro, and cart -->
+              <option>Pearl White</option>
+              <option>Space Black</option>
+            </select>
+            <label for="storage-oppo-findx8pro">Storage:</label>
+            <select id="storage-oppo-findx8pro" class="storage-select">
+              <option value="1499">512+28GB</option>
+            </select>
+          </div>
+          <div class="price">$1499</div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+
+        <div class="phone-card" data-brand="Honor" data-model="Magic 7 Pro">
+          <img src="m7p.png" alt="Honor Magic 7 Pro" />
+          <h4>Magic 7 Pro</h4>
+          <p class="specs">Snapdragon 8 Elite | 6.8" LTPO OLED 120Hz | Triple 50MP + 200MP Telephoto | 5850mAh</p>
+          <div class="options">
+            <label for="color-honor-magic7pro">Color:</label>
+            <select id="color-honor-magic7pro">
+              <option>Black</option>
+              <option>Breeze Blue</option>
+              <option>Lunar Shadow Grey</option>
+            </select>
+            <!-- Options for Honor magic7pro, and cart -->
+            <label for="storage-honor-magic7pro">Storage:</label>
+            <select id="storage-honor-magic7pro" class="storage-select">
+              <option value="1399">512+12GB</option>
+              <option value="1699">1TB</option>
+            </select>
+          </div>
+          <div class="price">$1399</div>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- IT Hardware Section -->
+  <section class="brand-section" id="hardware">
+    <h2>IT Hardware</h2>
+    <p class="intro-text">High-performance components for your computing needs.</p>
+    
+    <!-- ASUS Section -->
+    <section class="brand-section">
+      <h3 class="brand-title">ASUS</h3>
+      <p class="intro-text">High-performance motherboards and GPUs designed for gaming and professionals.</p>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="z790.png" alt="ASUS ROG Strix Z790" />
+          <h4>ROG Strix Z790</h4>
+          <p class="specs">LGA1700 | DDR5 | PCIe 5.0 | WiFi 6E</p>
+          <p class="price">$399</p>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <img src="4080rtx.png" alt="ASUS RTX 4080" />
+          <h4>ASUS RTX 4080</h4>
+          <p class="specs">16GB GDDR6X | HDMI & DisplayPort | DLSS 3</p>
+          <p class="price">$1299</p>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Corsair Section -->
+    <section class="brand-section">
+      <h3 class="brand-title">Corsair</h3>
+      <p class="intro-text">Reliable power supplies, memory kits and cooling systems.</p>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="ddr5.avif" alt="Corsair Vengeance RGB" />
+          <h4>Vengeance RGB DDR5 32GB</h4>
+          <p class="specs">DDR5-6000 | CL36 | RGB Lighting</p>
+          <p class="price">$169</p>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+        <div class="product-card">
+          <img src="rm850x.avif" alt="Corsair RM850x" />
+          <h4>RM850x PSU</h4>
+          <p class="specs">850W | Fully Modular | 80+ Gold</p>
+          <p class="price">$139</p>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MSI Section -->
+    <section class="brand-section">
+      <h3 class="brand-title">MSI</h3>
+      <p class="intro-text">Innovative PC hardware trusted by gamers and professionals worldwide.</p>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="b650.png" alt="MSI Tomahawk B650" />
+          <h4>B650 Tomahawk</h4>
+          <p class="specs">AM5 | DDR5 | PCIe 4.0 | ATX</p>
+          <p class="price">$199</p>
+          <button class="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+  <!-- Footer section -->
+<footer>
+  &copy; 2025 RelTek SG. All rights reserved.
+</footer>
+
+<script>
+  // Cart function - Add to Cart functionality that links to cart webpage (generic for all products)
+
+  // Wait for the entire DOM to load before running any script
+  document.addEventListener('DOMContentLoaded', function () {
+
+    // Loop through all "Add to Cart" buttons and add a click listener to each
+    document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+      button.addEventListener('click', () => {
+
+        // Find the closest product card (phone or generic product)
+        const card = button.closest('.phone-card, .product-card');
+
+        // Get product details from attributes and elements
+        const brand = card.getAttribute('data-brand') || 'Unknown';
+        const model = card.getAttribute('data-model') || card.querySelector('h3, h4').textContent.trim();
+        const specs = card.querySelector('.specs')?.textContent || '';
+        const img = card.querySelector('img')?.getAttribute('src') || '';
+        const priceText = card.querySelector('.price')?.textContent.replace('$', '') || '0';
+        const price = parseFloat(priceText);
+
+        // Get selected color (if color select exists)
+        const colorSelect = card.querySelector('select[id^="color"]');
+        const color = colorSelect ? colorSelect.value : 'Default';
+
+        // Get selected storage (if storage select exists)
+        const storageSelect = card.querySelector('.storage-select');
+        const storage = storageSelect ? storageSelect.options[storageSelect.selectedIndex].text : 'Default';
+
+        // Create a product object with all necessary details
+        const product = {
+          brand,
+          model,
+          specs,
+          img,
+          color,
+          storage,
+          price,
+          quantity: 1 // start with 1 quantity
+        };
+
+        // Retrieve existing cart from localStorage or start with empty array
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // Check if item already exists in cart (same brand, model, color, storage)
+        const existingIndex = cart.findIndex(item =>
+          item.brand === product.brand &&
+          item.model === product.model &&
+          item.color === product.color &&
+          item.storage === product.storage
+        );
+
+        if (existingIndex > -1) {
+          // If found, increase the quantity of that item
+          cart[existingIndex].quantity += 1;
+        } else {
+          // If not found, add new item to cart
+          cart.push(product);
+        }
+
+        // Save updated cart back to localStorage
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        // Show a confirmation alert
+        alert(`${brand} ${model} added to cart!`);
+      });
+    });
+
+    // Update the displayed price dynamically when a storage option is selected
+    document.querySelectorAll('.storage-select').forEach(select => {
+      select.addEventListener('change', function () {
+        // Get the price display element in the same product card
+        const priceElement = this.closest('.phone-card')?.querySelector('.price');
+        if (priceElement) {
+          // Update price text (this assumes option values hold price values)
+          priceElement.textContent = '$' + this.value;
+        }
+      });
+    });
+  });
+
+</script>
+</body>
+</html>

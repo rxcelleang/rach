@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RelTek SG</title>
+
+  <!-- Import custom fonts from Google Fonts -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Russo+One&display=swap');
+
+    /* Reset default margins and paddings across all elements */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Body and HTML Styling */
+    html, body {
+      min-height: 100%;
+      font-family: 'Orbitron', 'Russo One', sans-serif;
+      background: linear-gradient(160deg, #000000 0%, #1c0038 50%, #43005e 100%);
+      color: #f0f0f0;
+    }
+
+    /* Header styling - fixed position with flex layout */
+    header {
+      background: #000;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px #000;
+      position: sticky; /* Keeps header fixed on scroll */
+      top: 0;
+      z-index: 999;
+    }
+
+    /* Logo styling */
+    .logo img {
+      width: 125px;
+      height: auto;
+    }
+
+    /* Navigation menu styling */
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      position: relative;
+    }
+
+    /* Animated underline effect for nav links on hover */
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: -3px;
+      left: 0;
+      background: linear-gradient(90deg, #00f7ff, #a200ff, #ff00c8);
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ff00c8;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Cart button styling */
+    .cart-button a {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #ff00c8;
+      border: 1px solid #333;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .cart-button a:hover {
+      background: #8b6a8f;
+      color: #fff;
+    }
+
+    /* Hero section with background, text, and logo */
+    .hero {
+      position: relative;
+      text-align: center;
+      padding: 100px 20px 60px;
+      background: linear-gradient(to right, #000000, #1a0033, #2e004f);
+      min-height: 100vh;
+      overflow: visible;
+
+    /* Hero logo image */
+    .hero-logo {
+      width: 400px;
+      margin-bottom: 20px;
+      z-index: 1;
+      position: relative;
+}
+    }
+
+    /* Hero's video background styling */
+    .hero video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.5) saturate(1.2);
+      z-index: 0;
+    }
+
+    /* Ensures text content stays above video */
+    .hero h2, .hero p {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Gradient text heading in hero */
+    .hero h2 {
+      font-size: 40px;
+      background: linear-gradient(90deg, #00f7ff, #a200ff, #ff00c8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-family: 'Russo One', sans-serif;
+      margin-bottom: 20px;
+    }
+
+    /* Typing effect for tagline */
+    #tagline {
+  font-size: 18px;
+  font-style: italic;
+  color: transparent;
+  background: linear-gradient(90deg, #ff00c8, #00f7ff);
+  -webkit-background-clip: text;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 2px solid #fff;
+  display: inline-block;
+  max-width: fit-content;
+  animation: typing 5s steps(40, end) forwards, blink 0.75s step-end infinite;
+}
+
+
+    /* Keyframes for typing and blinking animation */
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    /* Main promotional carousel styling */
+    .carousel {
+      max-width: 1080px;
+      margin: 60px auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      box-shadow: 0 0 30px #ff00c855;
+    }
+
+    /* Carousel image row */
+    .carousel-images {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    /* Each image in the carousel */
+    .carousel-images img {
+      width: 1080px;
+      height: 1080px;
+      object-fit: contain;
+      flex-shrink: 0;
+      background-color: #000;
+    }
+
+    /* Navigation arrows for carousel */
+    .carousel .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: black;
+      color: white;
+      border: 2px solid #ff00c8;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .carousel .arrow:hover {
+      background: #ff00c8;
+      color: black;
+    }
+
+    .carousel .left {
+      left: 10px;
+    }
+
+    .carousel .right {
+      right: 10px;
+    }
+
+    /* Shop Now call-to-action button */
+    .shop-now-container {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .shop-now-btn {
+      background-color: #9e5da6;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 18px;
+      box-shadow: 0 0 10px #ff00c8aa;
+      transition: 0.3s ease;
+    }
+
+    .shop-now-btn:hover {
+      background-color: white;
+      color: #9e5da6;
+    }
+
+    /* Promotions and news section layout */
+    .promo-newsboard {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Card-style layout for promotions/news items */
+    .promo-newsboard > div {
+      background: linear-gradient(135deg, #2e004f, #43005e);
+      border-radius: 14px;
+      box-shadow: 0 0 15px #ff00c877;
+      padding: 25px;
+      flex: 1 1 300px;
+      min-width: 280px;
+      font-family: 'Russo One', sans-serif;
+    }
+
+    /* Section headings */
+    .promo-newsboard h3 {
+      color: #ff00c8;
+      margin-bottom: 15px;
+      font-size: 24px;
+      border-bottom: 2px solid #ff00c8;
+      padding-bottom: 8px;
+    }
+
+    /* Bullet list styling */
+    .promo-newsboard ul {
+      list-style: disc inside;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .promo-newsboard ul li {
+      margin-bottom: 10px;
+    }
+
+    /* Footer styling */
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 10px;
+      color: #888;
+      font-size: 14px;
+      border-top: 1px solid #222;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header with logo, navigation, and cart -->
+<header>
+  <div class="logo">
+    <a href="IA_index.html">
+      <img src="reltek-logo.png" alt="reltek-logo" />
+    </a>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="IA_index.html">Home</a></li>
+      <li><a href="imi_shop.html">Shop</a></li>
+      <li><a href="imi_about.html">About</a></li>
+      <li><a href="imi_contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="cart-button">
+    <a href="imi_cart.html">🛒 Cart</a>
+  </div>
+</header>
+
+  <!-- Hero section with background video and branding -->
+  <section class="hero">
+  <video autoplay muted loop playsinline>
+    <source src="Hero.mp4" type="video/mp4" />
+  </video>
+
+    <!-- Hero logo and tagline -->
+  <img src="RT.png" alt="RelTek Logo" class="hero-logo" />
+  <h2>Welcome to RelTek SG</h2>
+  <p id="tagline">Your ultimate destination for mobile and IT gear!</p>
+</section>
+
+  <!-- Promotional carousel -->
+  <div class="carousel">
+    <div class="carousel-images" id="carouselImages">
+      <img src="Promo1.png" alt="Promo 1">
+      <img src="Promo2.png" alt="Promo 2">
+      <img src="Promo3.png" alt="Promo 3">
+    </div>
+    <!-- Carousel navigation buttons -->
+    <button class="arrow left" onclick="prevSlide()">❮</button>
+    <button class="arrow right" onclick="nextSlide()">❯</button>
+  </div>
+
+  <!-- Call to action button below carousel -->
+  <div class="shop-now-container">
+    <a href="imi_shop.html" class="shop-now-btn">Shop Now</a>
+  </div>
+
+  <!-- Promotional highlights and news updates -->
+  <section class="promo-newsboard">
+    <div class="promotion">
+      <h3>Latest Promotions</h3>
+      <ul>
+        <li>Up to 20% off on selected mobile phones</li>
+        <li>Free Gift (worth $150) on orders above $600</li>
+      </ul>
+    </div>
+    <div class="newsboard">
+      <h3>News & Updates</h3>
+      <ul>
+        <li>Iphone 16 is now available! Do grab them before it's sold out again</li>
+        <li>Stand a chance to win Samsung Z Fold when you spend above $1000</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer with copyright -->
+  <footer>&copy; 2025 Mobile IT Hub. All rights reserved.</footer>
+
+  <!-- JavaScript for image carousel functionality -->
+  <script>
+    let currentSlide = 0;
+    const images = document.querySelectorAll('#carouselImages img');
+
+    // Function to display the correct slide based on index
+    function showSlide(index) {
+      const total = images.length;
+      if (index >= total) currentSlide = 0;  // Loop back to first
+      else if (index < 0) currentSlide = total - 1; // Loop to last
+      else currentSlide = index;
+
+      // Slide the carousel using CSS transform
+      const offset = -currentSlide * 1080;
+      document.getElementById('carouselImages').style.transform = `translateX(${offset}px)`;
+    }
+    // Navigate to next image
+    function nextSlide() {
+      showSlide(currentSlide + 1);
+    }
+    // Navigate to previous image
+    function prevSlide() {
+      showSlide(currentSlide - 1);
+    }
+
+    // Auto-slide every 5 seconds
+    setInterval(nextSlide, 5000);
+  </script>
+</body>
+</html>

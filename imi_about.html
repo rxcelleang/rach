@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <!-- Meta tags -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About Us - RelTek SG</title>
+
+  <!-- Import custom fonts from Google Fonts -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Russo+One&display=swap');
+
+  /* Global Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Body and HTML Styling */
+    body {
+      font-family: 'Orbitron', 'Russo One', sans-serif;
+      background: linear-gradient(160deg, #000000 0%, #1c0038 50%, #43005e 100%);
+      color: #f0f0f0;
+      line-height: 1.6;
+    }
+
+    /* Standard header section styling */
+    header {
+      background: #000;
+      padding: 20px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px #000;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    /* Logo styling */
+    .logo img {
+      width: 125px;
+      height: auto;
+    }
+
+    /* Navigation menu styling */
+    nav ul {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      align-items: center;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-size: 16px;
+      padding-bottom: 5px;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    /* Hover underline effect for nav links */
+    nav ul li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 3px;
+      bottom: 0;
+      left: 0;
+      background: linear-gradient(90deg, #00f7ff, #a200ff, #ff00c8);
+      transition: width 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: #ff00c8;
+    }
+
+    nav ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Cart button styling */
+    .cart-button a {
+      display: inline-block;
+      background: #1a1a1a;
+      color: #ff00c8;
+      border: 1px solid #333;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 16px;
+      text-decoration: none;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .cart-button a:hover {
+      background: #8b6a8f;
+      color: #fff;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px 40px;
+      background: linear-gradient(to right, #000000, #1a0033, #2e004f);
+    }
+
+    .hero h2 {
+      font-size: 36px;
+      background: linear-gradient(90deg, #00f7ff, #a200ff, #ff00c8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+      font-family: 'Russo One', sans-serif;
+    }
+
+    .glowing-logo {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    /* Logo display styling */
+    .glowing-logo img {
+      max-width: 200px;
+      height: auto;
+      border-radius: 12px;
+      box-shadow: 0 0 15px #ff00c8, 0 0 25px #a200ff, 0 0 35px #00f7ff;
+      transition: transform 0.3s ease;
+    }
+
+    .glowing-logo img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Typing effect for tagline */
+    #tagline {
+  font-size: 18px;
+  font-style: italic;
+  color: transparent;
+  background: linear-gradient(90deg, #ff00c8, #00f7ff);
+  -webkit-background-clip: text;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 2px solid #fff;
+  display: inline-block;
+  max-width: fit-content;
+  animation: typing 5s steps(40, end) forwards, blink 0.75s step-end infinite;
+}
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    .center {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 28px;
+      background: linear-gradient(90deg, #00f7ff, #a200ff, #ff00c8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* About us portion styling */
+    .about-section {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .about-content {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px #ff00c855;
+      color: #f0f0f0;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .about-content h3 {
+      color: #ff00c8;
+      margin-top: 20px;
+    }
+
+    .about-content ul {
+      list-style: disc inside;
+      margin-top: 10px;
+    }
+
+    /* Testimonials portion styling */\
+    .testimonials {
+      max-width: 1000px;
+      margin: 40px auto 60px;
+      padding: 0 20px;
+    }
+
+    .testimonial-card {
+      background: linear-gradient(135deg, #2e004f, #43005e);
+      border-radius: 14px;
+      box-shadow: 0 0 15px #ff00c877;
+      padding: 25px;
+      margin-bottom: 20px;
+      color: #eee;
+      font-size: 16px;
+      font-style: italic;
+    }
+
+    .testimonial-card strong {
+      display: block;
+      margin-top: 10px;
+      font-size: 15px;
+      font-style: normal;
+      color: #ff00c8;
+    }
+
+    /* Footer */
+    footer {
+      background: #000;
+      text-align: center;
+      padding: 10px;
+      color: #888;
+      font-size: 14px;
+      border-top: 1px solid #222;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header with logo, navigation, and cart -->
+<header>
+  <div class="logo">
+    <a href="IA_index.html">
+      <img src="reltek-logo.png" alt="reltek-logo" />
+    </a>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="IA_index.html">Home</a></li>
+      <li><a href="imi_shop.html">Shop</a></li>
+      <li><a href="imi_about.html">About</a></li>
+      <li><a href="imi_contact.html">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="cart-button">
+    <a href="imi_cart.html">🛒 Cart</a>
+  </div>
+</header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h2>About RelTek SG</h2>
+    <div class="glowing-logo">
+      <img src="reltek-logo.png" alt="RelTek Glowing Logo">
+    </div>
+    <p id="tagline">Empowering Your Tech Lifestyle!</p>
+  </section>
+
+  <!-- About section -->
+  <section class="about-section">
+    <h2 class="center">Who We Are</h2>
+    <div class="about-content">
+      <p>RelTek SG is your go-to destination for premium mobile devices and IT hardware. Based in Singapore, we’re driven by a passion for technology and a commitment to deliver the upmost quality service.</p>
+
+      <h3>Our Mission</h3>
+      <p>We strive to provide top-tier technology solutions, blending performance, reliability, and innovation. Whether you're a gamer, a creator, or just need solid gear, we've got you covered.</p>
+
+      <h3>Why Choose Us?</h3>
+      <ul>
+        <li>Trusted by thousands of tech lovers across Singapore</li>
+        <li>Wide range of top brands: Apple, Samsung, Intel, AMD</li>
+        <li>Exclusive deals and promotions updated monthly</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Testimonial section -->
+  <section class="testimonials">
+    <h2 class="center">What Our Customers Say</h2>
+
+    <div class="testimonial-card">
+      “RelTek SG helped me find the perfect workstation setup for my design studio. Their service is fast and reliable!”
+      <strong>— Aisha T., Creative Director</strong>
+    </div>
+
+    <div class="testimonial-card">
+      “Bought a gaming rig with all the latest parts at a great price. Would recommend to anyone looking for solid gear.”
+      <strong>— Mark L., Gamer</strong>
+    </div>
+
+    <div class="testimonial-card">
+      “Excellent customer support and delivery was super quick. Love my new phone from RelTek!”
+      <strong>— Joey N., Student</strong>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>&copy; 2025 RelTek SG. All rights reserved.</footer>
+
+<script>
+  // Create a new IntersectionObserver to detect when elements come into view
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      // Check if the element is currently visible in the viewport
+      if (entry.isIntersecting) {
+        // If it is, add the 'fade-in' class to trigger the animation
+        entry.target.classList.add('fade-in');
+      }
+    });
+  }, {
+    threshold: 0.1 // Element is considered visible when 10% of it is in view
+  });
+
+  // Select all elements you want to animate: about section and testimonial cards
+  document.querySelectorAll('.about-content, .testimonial-card').forEach(el => {
+    el.classList.add('invisible'); // Start hidden and moved down
+    observer.observe(el); // Tell the observer to watch this element
+  });
+</script>
+
+<style>
+  /* Class to make elements initially hidden and moved down slightly */
+  .invisible {
+    opacity: 0; /* Fully transparent */
+    transform: translateY(30px); /* Slightly shifted downward */
+    transition: opacity 0.6s ease, transform 0.6s ease; /* Smooth fade and slide-in */
+  }
+
+  /* Class that triggers fade-in and slide-up animation */
+  .fade-in {
+    opacity: 1; /* Fully visible */
+    transform: translateY(0); /* Move to original position */
+  }
+</style>
+</body>
+</html>
+
+
+
